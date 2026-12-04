@@ -101,11 +101,12 @@ setsid nohup env PATH="$WS/venv/bin:$PATH" "$BASALT_BIN" serve \
   >>"$WS/basalt-server.log" 2>&1 </dev/null &
 TS "server launched"
 
+is_loaded(){ curl -sf -H "Authorization: Bearer $KEY" http://127.0.0.1:8080/v1/models | python3 -c 'import sys,json; d=json.load(sys.stdin); rows=d.get("data") or d.get("models") or []; raise SystemExit(0 if any((m.get("status") or {}).get("value") == "loaded" for m in rows) else 1)'; }
 for _ in $(seq 1 360); do
-  if curl -sf -H "Authorization: Bearer $KEY" http://127.0.0.1:8080/v1/models >/dev/null; then
+  if is_loaded; then
     sleep 5
-    if curl -sf -H "Authorization: Bearer $KEY" http://127.0.0.1:8080/v1/models >/dev/null; then
-      TS "authenticated /v1/models 200 twice"
+    if is_loaded; then
+      TS "authenticated /v1/models loaded twice"
       touch "$WS/READY"
       TS "READY"
       exit 0
