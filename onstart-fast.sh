@@ -89,6 +89,7 @@ cat > "$WS/basalt_config.json" <<JSON
     "kv": "int8",
     "vision": "dynamic"
   }],
+  "engine": {"mmap-experts": true},
   "server": {"host": "0.0.0.0", "port": 8080}
 }
 JSON
