@@ -8,6 +8,9 @@ set -euo pipefail
 
 WS=/workspace
 mkdir -p "$WS"
+# A fresh instance on the same machine can inherit an old /workspace; never let a
+# stale READY from a previous rental make the control plane think this one is up.
+rm -f "$WS/READY"
 T0=$(date +%s)
 TS(){ echo "$(date -u +%FT%TZ) +$(( $(date +%s)-T0 ))s $*" | tee -a "$WS/timeline.txt"; }
 exec >>"$WS/provision.log" 2>&1
