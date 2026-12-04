@@ -1,0 +1,4 @@
+*.tar.gz
+*.log
+.venv/
+__pycache__/
